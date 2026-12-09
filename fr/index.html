@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Or Zion · Zion Asoulin · Studio DeKav</title>
+<meta name="description" content="Une œuvre nouvelle et complète, qui sera présentée au grand public à Jérusalem.">
+<meta property="og:title" content="Or Zion · Zion Asoulin · Studio DeKav">
+<meta property="og:description" content="Une œuvre nouvelle et complète, qui sera présentée au grand public à Jérusalem.">
+<meta property="og:image" content="../img/front.jpg">
+<meta name="theme-color" content="#fbf9f5">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@200;300;400;500;600&display=swap">
+<style>
+:root{
+  --sand-50:#fbf9f5;--sand-100:#f5f1e9;--sand-200:#ebe4d7;--sand-300:#dcd1bd;--sand-400:#c4b49a;
+  --ink-950:#14120f;--ink-900:#1d1a16;--ink-800:#2c2822;--ink-700:#45403a;--ink-600:#6b645b;--ink-500:#8d867c;
+  --brass-400:#c9a227;--brass-500:#ad8a1c;--brass-600:#8c6f16;
+  --rule:color-mix(in oklab,var(--ink-900) 12%,transparent);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --pad:clamp(20px,5vw,80px);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sand-50);color:var(--ink-900);font-family:Heebo,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.eyebrow{font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-600);margin:0 0 18px;display:flex;align-items:center;gap:14px}
+[dir=rtl] .eyebrow{letter-spacing:.08em}
+.eyebrow::before{content:"";width:36px;height:1px;background:var(--brass-500)}
+h1,h2{font-weight:200;margin:0;text-wrap:balance;line-height:1}
+[dir=ltr] h1,[dir=ltr] h2{letter-spacing:-.03em}
+[dir=rtl] h1,[dir=rtl] h2{line-height:1.08}
+h2{font-size:clamp(38px,5vw,76px)}
+h3{font-weight:500;font-size:20px;margin:0 0 10px}
+.prose p{font-size:clamp(16px,1.15vw,19px);line-height:1.85;color:var(--ink-700);margin:0}
+.prose p+p{margin-top:1.1em}
+.wrap{max-width:1500px;margin:0 auto;padding:0 var(--pad)}
+section{position:relative;scroll-snap-align:start}
+.screen{min-height:100svh;display:flex;align-items:center;padding:clamp(90px,10vh,130px) 0}
+.rule{border:0;border-top:1px solid var(--rule);margin:0}
+
+/* top bar */
+.bar{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);color:var(--sand-50);transition:background .5s var(--ease),color .5s var(--ease),border-color .5s;border-bottom:1px solid transparent}
+.bar.solid{background:color-mix(in oklab,var(--sand-50) 88%,transparent);backdrop-filter:blur(10px);color:var(--ink-900);border-color:var(--rule)}
+.bar .brand{font-weight:300;font-size:19px;letter-spacing:.02em;text-decoration:none}
+.bar .brand b{font-weight:600}
+.langs{display:flex;gap:4px;font-size:13px}
+.langs a{text-decoration:none;padding:6px 10px;border-radius:999px;opacity:.75;transition:opacity .2s}
+.langs a:hover{opacity:1}
+.langs a.on{opacity:1;border:1px solid currentColor}
+.progress{position:fixed;top:0;inset-inline-start:0;height:2px;width:0;background:var(--brass-400);z-index:30}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;color:var(--sand-50)}
+.hero .bg{position:absolute;inset:0}
+.hero .bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.07);animation:settle 2.8s var(--ease) .1s forwards}
+@keyframes settle{to{transform:scale(1)}}
+.hero .mask{position:absolute;inset:0;background:linear-gradient(to top,rgba(20,18,15,.86),rgba(20,18,15,.25) 45%,transparent 70%),linear-gradient(to bottom,rgba(20,18,15,.5),transparent 22%)}
+.hero .wrap{position:relative;width:100%;padding-bottom:clamp(48px,9vh,96px)}
+.hero .eyebrow{color:var(--sand-200)}
+.hero h1{font-size:clamp(72px,13vw,210px);font-weight:200}
+.hero p.sub{font-size:clamp(18px,1.6vw,24px);font-weight:300;line-height:1.6;color:var(--sand-100);max-width:36em;margin:22px 0 0}
+.hero .cue{position:absolute;bottom:26px;inset-inline-end:var(--pad);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--sand-300);display:flex;align-items:center;gap:10px}
+.hero .cue i{display:block;width:1px;height:40px;background:var(--sand-300);transform-origin:top;animation:cue 2.4s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* two columns */
+.two{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(36px,6vw,110px);align-items:center;width:100%}
+.two.flip>:first-child{order:2}
+.two h2{margin-bottom:34px}
+.figure img{width:100%;height:auto}
+.figure.tall{max-height:78vh;overflow:hidden;background:var(--sand-200)}
+.figure.tall img{height:78vh;width:100%;object-fit:cover;object-position:50% 12%}
+.two.wide{grid-template-columns:.75fr 1.25fr}.two.wide.flip{grid-template-columns:1.25fr .75fr}
+.cap{font-size:13px;color:var(--ink-600);margin-top:14px;letter-spacing:.02em}
+.dims{display:flex;gap:clamp(20px,3vw,48px);margin-top:36px;padding-top:26px;border-top:1px solid var(--rule)}
+.dims b{display:block;font-weight:200;font-size:clamp(34px,3.4vw,52px);line-height:1;color:var(--ink-900)}
+.dims span{font-size:13px;color:var(--ink-600)}
+
+/* full-bleed image */
+.bleed{min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;color:var(--sand-50)}
+.bleed img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bleed .mask{position:absolute;inset:0;background:linear-gradient(to top,rgba(20,18,15,.7),transparent 38%)}
+.bleed .wrap{position:relative;width:100%;padding-bottom:clamp(34px,6vh,64px)}
+.bleed .capl{font-size:clamp(15px,1.2vw,18px);font-weight:300;color:var(--sand-100);display:flex;align-items:center;gap:14px}
+.bleed .capl::before{content:"";width:36px;height:1px;background:var(--brass-400)}
+
+/* materials */
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,64px);margin-top:clamp(40px,6vh,72px)}
+.cols3 .c{border-top:1px solid var(--ink-900);padding-top:24px}
+.cols3 .n{font-size:13px;color:var(--brass-500);font-weight:500;letter-spacing:.12em;margin-bottom:22px;display:block}
+.cols3 h3{font-weight:300;font-size:clamp(24px,2vw,32px);margin-bottom:16px}
+.cols3 p{font-size:16px;line-height:1.85;color:var(--ink-700);margin:0}
+.swatch{height:6px;margin-bottom:28px}
+.sw-steel{background:linear-gradient(90deg,#8a8f94,#eef0f1 35%,#9aa0a6 60%,#f7f8f9 80%,#7d8287)}
+.sw-gold{background:linear-gradient(90deg,#8c6f16,#e9cc6b 40%,#ad8a1c 65%,#f3dd8c 85%,#8c6f16)}
+.sw-glass{background:linear-gradient(90deg,#b8641a,#ffd08a 40%,#f7e4c4 60%,#e3963f 85%,#b8641a)}
+
+/* dark section */
+.dark{background:var(--ink-950);color:var(--sand-100)}
+.dark .eyebrow{color:var(--sand-400)}
+.dark .prose p{color:var(--sand-300)}
+.dark .cap{color:var(--ink-500)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);margin-top:28px}
+.stats div{padding:34px 0 0;border-inline-end:1px solid var(--rule);padding-inline:0 24px}
+.stats div+div{padding-inline-start:28px}
+.stats div:last-child{border:0}
+.stats b{display:block;font-weight:200;font-size:clamp(52px,6.4vw,112px);line-height:1;font-variant-numeric:tabular-nums;direction:ltr;text-align:start}
+[dir=rtl] .stats b{text-align:right}
+.stats span{display:block;margin-top:14px;font-size:15px;color:var(--ink-600);max-width:14em}
+
+/* views gallery */
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(14px,1.6vw,24px);margin-top:clamp(36px,5vh,60px)}
+.gal figure{margin:0}
+.gal figure:first-child{grid-column:1/-1}
+.gal img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--ink-900)}
+.gal figcaption{font-size:13px;color:var(--ink-600);margin-top:10px}
+
+/* film */
+.film video{width:auto;max-width:100%;height:min(68vh,calc((100vw - 2*var(--pad))*9/16));aspect-ratio:16/9;background:#000;margin-top:clamp(26px,3.5vh,44px)}
+.strip{width:100%;height:34vh;object-fit:cover;object-position:50% 38%;margin-top:clamp(36px,5vh,60px)}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,30px);margin-top:clamp(36px,5vh,60px)}
+.plans figure{margin:0;background:#fff;border:1px solid var(--rule);padding:clamp(10px,1.2vw,18px)}
+.plans img{width:100%;aspect-ratio:842/595;object-fit:contain}
+.plans figcaption{font-size:13px;color:var(--ink-600);margin-top:10px}
+
+/* footer */
+footer{background:var(--ink-950);color:var(--sand-200);scroll-snap-align:start}
+footer .wrap{padding-top:clamp(70px,12vh,130px);padding-bottom:48px}
+footer .big{font-weight:200;font-size:clamp(56px,9vw,150px);line-height:1;color:var(--sand-50)}
+[dir=ltr] footer .big{letter-spacing:-.03em}
+footer .meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:clamp(24px,5vw,90px);margin-top:56px;padding-top:28px;border-top:1px solid color-mix(in oklab,var(--sand-50) 14%,transparent);font-size:15px;line-height:1.9;color:var(--sand-300)}
+footer .meta b{display:block;font-weight:500;color:var(--sand-50)}
+footer a{text-decoration:none;border-bottom:1px solid color-mix(in oklab,currentColor 35%,transparent)}
+footer .rights{margin-top:60px;font-size:12px;color:var(--ink-500)}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+/* reveal (as on the studio site) */
+.reveal[data-armed]{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease),clip-path 1.1s var(--ease)}
+.reveal[data-armed][data-anim=fade]{transform:none}
+.reveal[data-armed][data-anim=wipe]{transform:none;clip-path:inset(0 0 100% 0)}
+.reveal[data-armed][data-shown]{opacity:1;transform:none;clip-path:inset(0 0 0 0)}
+.d1{transition-delay:.12s!important}.d2{transition-delay:.24s!important}.d3{transition-delay:.36s!important}
+.hero .in{opacity:0;transform:translateY(24px);animation:rise 1.2s var(--ease) forwards}
+.hero .in.d1{animation-delay:.5s}.hero .in.d2{animation-delay:.75s}.hero .in.d0{animation-delay:.3s}
+@keyframes rise{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero .in{opacity:1;transform:none}.hero .bg img{transform:none}}
+
+@media (max-width:1000px){
+  html{scroll-snap-type:none}
+  .two,.two.flip,.two.wide,.two.wide.flip{grid-template-columns:1fr}.two.flip>:first-child{order:0}
+  .figure.tall,.figure.tall img{max-height:none;height:auto}
+  .cols3,.plans{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stats div{border:0!important;padding-inline:0!important;padding-bottom:20px}
+  .stats{column-gap:20px}.stats b{font-size:42px}
+  .gal{grid-template-columns:1fr}
+  footer .meta{grid-template-columns:1fr}
+  .screen{min-height:auto}
+}
+</style>
+</head>
+<body>
+<div class="progress"></div>
+<header class="bar"><a class="brand" href="#top">Studio DeKav</a><nav class="langs"><a href=".././" lang="he">עברית</a><a href="../en/" lang="en">English</a><a href="../fr/" lang="fr" class=on>Français</a></nav></header>
+<main>
+<section class="hero" id="top">
+  <div class="bg"><img src="../img/front.jpg" alt=""></div><div class="mask"></div>
+  <div class="wrap">
+    <p class="eyebrow in d0">Zion Asoulin · Studio DeKav, Jérusalem</p>
+    <h1 class="in d1">Or Zion</h1>
+    <p class="sub in d2">Une œuvre nouvelle et complète, qui sera présentée au grand public à Jérusalem.</p>
+  </div>
+  <div class="cue"><i></i></div>
+</section>
+
+<section class="screen" id="story"><div class="wrap two">
+  <div><p class="eyebrow reveal">L&#x27;histoire de l&#x27;œuvre</p><h2 class="reveal">Huit pièces, une seule œuvre</h2><div class="prose reveal d1"><p>Il y a vingt ans, un couple a acquis lors d&#x27;une vente aux enchères organisée par Sotheby&#x27;s huit exemplaires d&#x27;une même pièce, semblable à une applique murale. Selon le catalogue de la vente, les acheteurs ont appris qu&#x27;il s&#x27;agissait d&#x27;une œuvre réalisée à l&#x27;époque de la fondation de Bezalel, peut-être même par Boris Schatz.</p><p>Les acquéreurs m&#x27;ont demandé de créer une œuvre d&#x27;art qui réunisse les huit pièces en une seule.</p><p>Lors d&#x27;un entretien avec ce couple, nous avons analysé les éléments de l&#x27;œuvre : huit luminaires, le lion symbole de Jérusalem, une couronne pour le lion, le lion tenant le socle d&#x27;un flambeau, un rouleau de la Torah et une couronne de la Torah. Nous avons choisi de créer une structure liée à la lumière et à l&#x27;héroïsme : une hanoukkia, liée bien sûr à la lumière, tandis que la Torah ou le lion symbolise l&#x27;héroïsme des Maccabées et de Jérusalem.</p></div></div>
+  <div class="figure tall reveal" data-anim="wipe"><img src="../img/pres_p5_1.jpg" alt="L&#x27;une des huit pièces en bronze coulé"></div>
+</div></section>
+
+<section class="screen" id="unit"><div class="wrap two flip">
+  <div><p class="eyebrow reveal">La pièce d&#x27;origine</p><h2 class="reveal">Un lion qui tient la lumière</h2><div class="prose reveal d1"><p>La pièce se compose de deux parties principales, coulées en bronze ou en laiton. Le laiton est aujourd&#x27;hui recouvert d&#x27;une patine vert olive.</p><p>La partie inférieure, le socle : un demi-cône dont la paroi arrière, droite, est destinée à être fixée au mur. Sur sa face, un relief des Tables de la Loi, cintrées en haut, portant les premières lettres de chacun des Dix Commandements, surmontées d&#x27;une couronne de la Torah et encadrées de lions en relief.</p><p>La partie supérieure : un lion à la crinière pharaonique, une couronne sur la tête, tenant le socle d&#x27;un flambeau sans proportion avec la taille de son corps. Autrement dit, le lion porte une lumière bien plus grande que lui.</p></div><div class="dims reveal d2"><div><b>640</b><span>mm de hauteur totale</span></div><div><b>250</b><span>mm le socle</span></div><div><b>350</b><span>mm le lion</span></div></div></div>
+  <div><div class="figure tall reveal" data-anim="wipe"><img src="../img/pres_p6_1.jpg" alt="L&#x27;une des huit pièces en bronze coulé"></div><p class="cap reveal">L&#x27;une des huit pièces en bronze coulé</p></div>
+</div></section>
+
+<section class="bleed" id="work"><img src="../img/front.jpg" alt="Or Zion dans le hall d&#x27;un musée, à hauteur des yeux, à 5 mètres" loading="lazy"><div class="mask"></div>
+  <div class="wrap"><p class="capl reveal" data-anim="fade">Or Zion dans le hall d&#x27;un musée, à hauteur des yeux, à 5 mètres</p></div></section>
+
+<section class="screen" id="materials"><div class="wrap" style="width:100%">
+  <p class="eyebrow reveal">Les matériaux</p><h2 class="reveal">Miroir, or et lumière</h2>
+  <div class="cols3"><div class="c reveal d0"><div class="swatch sw-steel"></div><span class="n">01</span><h3>Inox poli miroir</h3><p>L&#x27;essentiel de la sculpture est fait de plaques d&#x27;acier inoxydable polies comme un miroir. Le corps central, huit pans en demi-cercle, s&#x27;appuie contre le mur du fond et porte une couronne de triangles.</p></div><div class="c reveal d1"><div class="swatch sw-gold"></div><span class="n">02</span><h3>Or pur</h3><p>Huit luminaires sculptés, plaqués or pur, sont posés sur huit bras qui partent du corps central. Ils reçoivent la lumière de l&#x27;éclairage ambiant.</p></div><div class="c reveal d2"><div class="swatch sw-glass"></div><span class="n">03</span><h3>Verre coulé et LED ambre</h3><p>Autour du corps central, comme une couronne, neuf sculptures de même taille, copies des luminaires dorés. Elles sont en verre coulé, et un spot LED ambre (or) placé à leur base les baigne de lumière de l&#x27;intérieur.</p></div></div>
+</div></section>
+
+<section class="screen" id="arms"><div class="wrap two wide">
+  <div><p class="eyebrow reveal">Les bras</p><h2 class="reveal">Un arc inversé</h2><div class="prose reveal d1"><p>Chaque bras part du bas du corps central en un arc inversé qui s&#x27;élève, et le luminaire sculpté repose sur lui. Le bras est souple et oscille au moindre souffle ou contact.</p></div></div>
+  <div class="figure reveal" data-anim="wipe"><img src="../img/right.jpg" alt="" loading="lazy"></div>
+</div></section>
+
+<section class="screen dark" id="psalm"><div class="wrap two wide flip">
+  <div><p class="eyebrow reveal">Le texte</p><h2 class="reveal">Cantique pour l&#x27;inauguration de la Maison</h2><div class="prose reveal d1"><p>Le Psaume 30, « Psaume, cantique pour l&#x27;inauguration de la Maison », est gravé sur les bras en écriture inversée, une ligne sur toute la longueur de chaque bras. Il est écrit à l&#x27;envers pour se refléter à l&#x27;endroit dans le corps central, afin que les visiteurs puissent le lire.</p></div></div>
+  <div><div class="figure reveal" data-anim="wipe"><img src="../img/psalm_reflection.jpg" alt="L&#x27;écriture inversée des bras, telle qu&#x27;elle se lit dans le reflet du corps central" loading="lazy"></div><p class="cap reveal">L&#x27;écriture inversée des bras, telle qu&#x27;elle se lit dans le reflet du corps central</p></div>
+</div></section>
+
+<section class="screen" id="dimensions"><div class="wrap" style="width:100%">
+  <p class="eyebrow reveal">Dimensions</p>
+  <div class="stats"><div class="reveal d0"><b>4 029,5</b><span>mm de largeur totale</span></div><div class="reveal d1"><b>187</b><span>cm de hauteur du bras et de la sculpture</span></div><div class="reveal d2"><b>8</b><span>bras et luminaires dorés</span></div><div class="reveal d3"><b>9</b><span>sculptures de verre dans la couronne</span></div></div>
+  <img class="strip reveal" data-anim="wipe" src="../img/front_low.jpg" alt="" loading="lazy">
+</div></section>
+
+<section class="screen" id="views"><div class="wrap" style="width:100%">
+  <p class="eyebrow reveal">Points de vue</p><h2 class="reveal">Sous tous les angles</h2>
+  <div class="gal"><figure class="reveal"><img src="../img/right.jpg" alt="De droite, à hauteur des yeux" loading="lazy"><figcaption>De droite, à hauteur des yeux</figcaption></figure><figure class="reveal"><img src="../img/left.jpg" alt="De gauche, à hauteur des yeux" loading="lazy"><figcaption>De gauche, à hauteur des yeux</figcaption></figure><figure class="reveal"><img src="../img/front_high.jpg" alt="De face, depuis 4 mètres de haut" loading="lazy"><figcaption>De face, depuis 4 mètres de haut</figcaption></figure><figure class="reveal"><img src="../img/plan.jpg" alt="Vue d&#x27;en haut" loading="lazy"><figcaption>Vue d&#x27;en haut</figcaption></figure><figure class="reveal"><img src="../img/front_low.jpg" alt="De face, depuis 50 cm du sol" loading="lazy"><figcaption>De face, depuis 50 cm du sol</figcaption></figure></div>
+</div></section>
+
+<section class="screen dark film" id="film"><div class="wrap" style="width:100%">
+  <p class="eyebrow reveal">En mouvement</p><h2 class="reveal">Des visiteurs autour de l&#x27;œuvre et entre ses bras</h2>
+  <video class="reveal" data-anim="fade" src="../or-zion-film.mp4" poster="../img/film_poster.jpg" controls playsinline preload="metadata"></video>
+</div></section>
+
+<section class="screen" id="plans"><div class="wrap" style="width:100%">
+  <p class="eyebrow reveal">La conception</p><h2 class="reveal">Du dessin à l&#x27;œuvre</h2>
+  <div class="plans"><figure class="reveal d0"><img src="../img/pres_p7_1.jpg" alt="Plan" loading="lazy"><figcaption>Plan</figcaption></figure><figure class="reveal d1"><img src="../img/pres_p8_1.jpg" alt="Structure" loading="lazy"><figcaption>Structure</figcaption></figure><figure class="reveal d2"><img src="../img/pres_p9_1.jpg" alt="Coupe" loading="lazy"><figcaption>Coupe</figcaption></figure></div>
+</div></section>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <div class="big reveal">Or Zion</div>
+  <div class="meta reveal d1">
+    <div><b>Studio DeKav · Zion Asoulin</b>Architecture, design d&#x27;intérieur et art</div>
+    <div>29 rue Ha&#x27;Oman, Jérusalem<br><a class="ltr" href="tel:+972505557777">+972-50-555-7777</a></div>
+    <div><a href="https://www.dekav-design.com" target="_blank" rel="noopener">dekav-design.com</a></div>
+  </div>
+  <p class="rights">© Zion Asoulin. Tous droits réservés.</p>
+</div></footer>
+<script>
+(function(){
+  var bar=document.querySelector('.bar'),hero=document.querySelector('.hero'),prog=document.querySelector('.progress');
+  function onScroll(){
+    var h=hero.offsetHeight;bar.classList.toggle('solid',window.scrollY>h-80);
+    var d=document.documentElement,m=d.scrollHeight-d.clientHeight;prog.style.width=(m>0?window.scrollY/m*100:0)+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.setAttribute('data-shown','');io.unobserve(e.target);}})},{rootMargin:'0px 0px -12% 0px',threshold:.08});
+  document.querySelectorAll('.reveal').forEach(function(el){
+    var r=el.getBoundingClientRect();if(r.top<innerHeight*.9)return; // already on screen: leave it visible
+    el.setAttribute('data-armed','');io.observe(el);
+  });
+  // presenting with a clicker or the keyboard: next / previous section
+  var secs=[].slice.call(document.querySelectorAll('main>section,footer'));
+  function cur(){var y=scrollY+innerHeight*.35,i=0;secs.forEach(function(s,k){if(s.offsetTop<=y)i=k});return i}
+  document.addEventListener('keydown',function(e){
+    if(e.target.closest('video,input,textarea'))return;
+    var k=e.key,i=cur();
+    if(k==='PageDown'||k===' '&&!e.shiftKey){e.preventDefault();secs[Math.min(i+1,secs.length-1)].scrollIntoView({behavior:'smooth'})}
+    else if(k==='PageUp'||k===' '&&e.shiftKey){e.preventDefault();secs[Math.max(i-1,0)].scrollIntoView({behavior:'smooth'})}
+  });
+})();
+</script>
+</body>
+</html>
