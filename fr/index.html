@@ -165,7 +165,7 @@ footer .rights{margin-top:60px;font-size:12px;color:var(--ink-500)}
 }
 @media (max-width:1000px){
   html{scroll-snap-type:none}
-  .two,.two.flip,.two.wide,.two.wide.flip{grid-template-columns:1fr}.two.flip>:first-child{order:0}
+  .two,.two.flip,.two.wide,.two.wide.flip,#psalm .two.wide.flip{grid-template-columns:1fr}.two.flip>:first-child{order:0}
   .figure.tall,.figure.tall img{max-height:none;height:auto}
   .cols3,.plans{grid-template-columns:1fr}
   .stats{grid-template-columns:repeat(2,1fr)}
@@ -221,7 +221,7 @@ footer .rights{margin-top:60px;font-size:12px;color:var(--ink-500)}
 </div></section>
 
 <section class="screen dark" id="psalm"><div class="wrap two wide flip">
-  <div><p class="eyebrow reveal">Le texte</p><h2 class="reveal">Cantique pour l&#x27;inauguration de la Maison</h2><div class="prose reveal d1"><p>Le Psaume 30, « Psaume, cantique pour l&#x27;inauguration de la Maison », est gravé sur les bras en écriture inversée, une ligne sur toute la longueur de chaque bras. Il est écrit à l&#x27;envers pour se refléter à l&#x27;endroit dans le corps central, afin que les visiteurs puissent le lire.</p></div></div>
+  <div><p class="eyebrow reveal">Le texte</p><h2 class="reveal">Le Psaume de la Ménorah</h2><div class="prose reveal d1"><p>Le Psaume 67, « Lamnatzeach Bineginot », appelé le Psaume de la Ménorah, est gravé en entier sur les huit bras, une partie sur chaque bras, en écriture inversée. Il est écrit à l&#x27;envers pour se refléter à l&#x27;endroit dans le corps central, afin que les visiteurs puissent le lire.</p></div></div>
   <div><div class="figure reveal" data-anim="wipe"><img src="../img/close.jpg" alt="L&#x27;écriture inversée des bras, telle qu&#x27;elle se lit dans le reflet du corps central"></div><p class="cap reveal">L&#x27;écriture inversée des bras, telle qu&#x27;elle se lit dans le reflet du corps central</p></div>
 </div></section>
 
@@ -269,10 +269,12 @@ footer .rights{margin-top:60px;font-size:12px;color:var(--ink-500)}
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if('IntersectionObserver' in window&&!still){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.setAttribute('data-shown','');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px',threshold:.05});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){(e.target._wipe||[e.target]).forEach(function(x){x.setAttribute('data-shown','')});io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px',threshold:.05});
     document.querySelectorAll('.reveal').forEach(function(el){
       if(el.getBoundingClientRect().top<innerHeight*.9)return;
-      el.setAttribute('data-armed','');io.observe(el);
+      el.setAttribute('data-armed','');
+      // a wiped element is clipped to nothing, so it never counts as visible: watch its container instead
+      if(el.getAttribute('data-anim')==='wipe'){var b=el.parentElement;(b._wipe=b._wipe||(b.classList.contains('reveal')?[b]:[])).push(el);io.observe(b);}else io.observe(el);
     });
   }
 
